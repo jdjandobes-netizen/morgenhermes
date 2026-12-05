@@ -259,6 +259,83 @@ figcaption,.credit{font:400 11px/1.4 var(--mono);color:var(--muted);margin-top:7
 .hn{list-style:none;margin:0;padding:0}
 .hn li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .hn small{display:block;color:var(--muted);font:400 11px/1.5 var(--mono)}
+
+/* Střet civilizací (stret) – dva tábory vedle sebe: modrá = liberální, červená = konzervativní.
+   Duely „VS“ jen volitelně nahoře; barvy dolaď k banneru, žádná oranžová/jantarová/teal. */
+.sec-stret{--lib:#4d8ef0;--con:#e2504a;--lib-bg:#0f1b2e;--con-bg:#251315}
+.stret-hero{position:relative;border-radius:6px;overflow:hidden;background:#050b14;margin-bottom:18px}
+.stret-banner{display:block;width:100%;height:auto;aspect-ratio:3/1;max-height:400px;object-fit:cover}
+.stret-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(17,17,16,.94));pointer-events:none}
+.stret-title{position:absolute;left:22px;right:22px;bottom:16px;z-index:1}
+.stret-title h3{margin:0;font:500 clamp(26px,3vw,38px)/1 var(--serif);letter-spacing:-.02em}
+.stret-title p{margin:7px 0 0;color:var(--ink-2);font-size:14px}
+.stret-frame{position:relative;border:1px solid var(--rule);border-radius:6px;padding:14px 18px;margin-bottom:8px;background:var(--paper-2)}
+.stret-frame::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,var(--lib),var(--con));opacity:.85}
+.stret-frame p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+.stret-frame b{color:var(--ink);font-weight:600}
+.stret-echo{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--rule);font-size:13.5px!important}
+/* volitelný blok Přímý souboj (0–2 duely) */
+.stret-vs-block{margin:24px 0 4px}
+.stret-vs-title{display:flex;align-items:center;gap:12px;margin:0 0 2px;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.stret-vs-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--lib),var(--con));opacity:.5}
+.duel{padding:20px 0 4px}
+.duel+.duel{border-top:1px solid var(--rule);margin-top:10px}
+.duel-top{max-width:76ch;margin-bottom:18px}
+.duel-top .eyebrow{color:var(--ink-2)}
+.duel-top h4{margin:7px 0 7px;font:500 clamp(21px,2.2vw,26px)/1.2 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.duel-top p{margin:0;color:var(--ink-2);font-size:15px}
+.duel-o{color:var(--ink);font-weight:500}
+.duel-sides{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:1fr;gap:0 76px;margin-bottom:14px}
+.dside{--side:var(--lib);position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;gap:7px;padding:18px 20px 16px;border-radius:6px;border:1px solid color-mix(in srgb,var(--side) 34%,var(--rule));border-top:3px solid var(--side);background:linear-gradient(180deg,color-mix(in srgb,var(--side) 8%,var(--paper-2)),var(--paper-2) 60%)}
+.dside.con{--side:var(--con)}
+.dtag{display:flex;align-items:center;gap:8px;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--side)}
+.dtag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--side);flex:none}
+.dout{color:var(--muted);font-size:12px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+.dside h5{margin:5px 0 0;font:500 20px/1.25 var(--serif);letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+.dauthor{font-size:13px;color:var(--ink-2)}
+.dthesis{margin:6px 0 0;padding-left:12px;border-left:2px solid var(--side);font:500 17px/1.4 var(--serif);color:var(--ink)}
+.dsum{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+.dfoot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:auto;padding-top:14px;font:500 12px/1 var(--mono);color:var(--muted)}
+.dfoot a{font:500 13px/1 var(--sans);color:var(--ink);white-space:nowrap}
+.dfoot a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.dnote summary{display:inline-flex;align-items:center;gap:7px;cursor:pointer;list-style:none;font:500 12.5px/1.3 var(--sans);color:var(--side)}
+.dnote summary::-webkit-details-marker{display:none}
+.dnote summary::after{content:"▾";font-size:10px;opacity:.7}
+.dnote[open] summary::after{content:"▴"}
+.dnote p{margin:6px 0 0;padding:10px 12px;background:var(--paper);border-radius:4px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.vs{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--paper);border:1px solid var(--rule-strong);display:flex;align-items:center;justify-content:center;font:600 14px/1 var(--mono);letter-spacing:.06em;color:var(--ink)}
+/* dva sloupce komentářů */
+.stret-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;margin:26px 0 6px;align-items:start}
+.stret-col{min-width:0;--side:var(--lib)}
+.stret-col.con{--side:var(--con)}
+.stret-col-head{display:flex;align-items:center;gap:9px;margin:0 0 14px;padding:0 0 9px;border-bottom:2px solid var(--side);font:600 12px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--side)}
+.stret-cards{display:flex;flex-direction:column;gap:14px}
+.cm{min-width:0;padding:16px 18px 13px;border:1px solid var(--rule);border-left:3px solid var(--side);border-radius:0 6px 6px 0;background:linear-gradient(180deg,color-mix(in srgb,var(--side) 7%,var(--paper-2)),var(--paper-2) 55%)}
+.cm-kicker{font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cm-label{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font:600 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--side)}
+.cm-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--side);flex:none}
+.cm-outlet{margin-top:4px;color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.cm h5{margin:7px 0 3px;font:500 19px/1.27 var(--serif);letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+.cm-meta{font-size:13px;color:var(--ink-2)}
+.cm-thesis{margin:9px 0 0;padding-left:11px;border-left:2px solid var(--side);font:500 16.5px/1.4 var(--serif);color:var(--ink);text-wrap:pretty}
+.cm-sum{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+.cm .dnote{margin-top:10px}
+.cm-foot{display:flex;justify-content:flex-end;margin-top:10px;font:500 13px/1 var(--sans)}
+.cm-foot a{color:var(--ink);white-space:nowrap}
+.cm-foot a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media (max-width:719.98px){
+  .stret-hero{border-radius:4px;margin-bottom:0}
+  .stret-hero::after{content:none}
+  .stret-title{position:static;padding:14px 0 0}
+  /* Mobil: celý modrý sloupec, pak celý červený; VS v přímém souboji jako oddělovač v toku. */
+  .stret-cols{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:22px}
+  .duel-sides{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:0;margin-bottom:10px}
+  .vs{display:flex;position:static;left:auto;top:auto;transform:none;justify-self:center;width:min(180px,60%);height:auto;margin:12px 0;gap:10px;border:0;border-radius:0;background:none;font-size:12px;color:var(--muted)}
+  .vs::before,.vs::after{content:"";flex:1;height:1px;background:var(--rule-strong)}
+  .dside{padding:16px 16px 14px}
+  .cm{padding:15px 16px 12px}
+}
+@media (max-width:640px){.stret-banner{max-height:none}}
 </style>
 <link rel="stylesheet" href="test-audio/audio-ui.css">
 </head>
@@ -299,13 +376,73 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const em=s=>esc(s).replace(/&lt;em&gt;/g,"<em>").replace(/&lt;\/em&gt;/g,"</em>");
 const safeUrl=u=>/^https?:\/\//.test(u||"")?esc(u):"#";
 const imgSrc=u=>!u?null:(/^https?:\/\//.test(u)||/^(assets|media)\//.test(u))?esc(u):null;
-const FALLBACK={svet:"assets/img/svet1.webp",cesko:"assets/img/cesko1.webp",tech:"assets/img/tech1.webp","tyden-ai":"assets/img/tech3.webp",usa:"assets/img/svet3.webp",rusko:"assets/img/svet2.webp",japonsko:"assets/img/svet1.webp",cina:"assets/img/svet1.webp",lgbt:"assets/img/cesko2.webp",knihy:"assets/img/kultura1.webp"};
+const FALLBACK={svet:"assets/img/svet1.webp",cesko:"assets/img/cesko1.webp",tech:"assets/img/tech1.webp","tyden-ai":"assets/img/tech3.webp",usa:"assets/img/svet3.webp",rusko:"assets/img/svet2.webp",japonsko:"assets/img/svet1.webp",cina:"assets/img/svet1.webp",lgbt:"assets/img/cesko2.webp",knihy:"assets/img/kultura1.webp",stret:"assets/img/stret-banner-900.webp"};
 const ph=(u,cls,alt,fb)=>{const s=imgSrc(u)||fb;return s?`<div class="ph ${cls||''}"><img src="${s}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;${fb?`this.src='${fb}'`:`this.closest('.ph').remove()`}"></div>`:''};
 const nf=(n,d=2)=>Number(n).toLocaleString("cs-CZ",{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=n=>n==null?"":`<span class="${n>=0?'up':'down'}">${n>=0?'+':'−'}${nf(Math.abs(n))} %</span>`;
 function spark(pts,up){if(!pts||pts.length<2)return"";const w=64,h=20,mx=Math.max(...pts),mn=Math.min(...pts);const d=pts.map((p,i)=>`${i?'L':'M'}${(i/(pts.length-1)*w).toFixed(1)},${(h-2-(p-mn)/(mx-mn||1)*(h-4)).toFixed(1)}`).join('');return `<svg class="spark" viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="var(--${up?'up':'down'})" stroke-width="1.5"/></svg>`}
 const WMO=c=>c==0?"jasno":c<=2?"polojasno":c==3?"zataženo":c<=48?"mlha":c<=57?"mrholení":c<=67?"déšť":c<=77?"sněžení":c<=82?"přeháňky":"bouřky";
 
+// Střet civilizací (V2): dva sloupce komentářů (modrý liberální / červený konzervativní) a volitelný přímý souboj.
+// Štítek (label/lean/descriptor/note) doplňuje build podle domény; u starších dat chybí-li label, použije se strana.
+const STRET_SIDE={liberal:1,conservative:1};
+function stretSide(sd,key){
+  if(!sd||!STRET_SIDE[key])return"";
+  const lib=key==="liberal",label=sd.label||(lib?"Liberální médium":"Konzervativní médium"),url=safeUrl(sd.url);
+  return `<article class="dside ${lib?'lib':'con'}">
+    <div class="dtag">${esc(label)}</div>
+    <div class="dout mono">${esc(sd.outlet||sd.source||'')}${sd.descriptor?' · '+esc(sd.descriptor):''}</div>
+    <h5><a class="hl" href="${url}" target="_blank" rel="noopener">${esc(sd.title||'')}</a></h5>
+    ${sd.author?`<div class="dauthor">${esc(sd.author)}</div>`:''}
+    ${sd.thesis?`<p class="dthesis">${esc(sd.thesis)}</p>`:''}
+    ${sd.summary?`<p class="dsum">${esc(sd.summary)}</p>`:''}
+    <div class="dfoot"><span>${esc(sd.time||'')}</span><a href="${url}" target="_blank" rel="noopener">Číst komentář →</a></div>
+    ${sd.note_short&&sd.note?`<details class="dnote"><summary>🛡️ ${esc(sd.note_short)}</summary><p>${esc(sd.note)}</p></details>`:''}
+  </article>`;
+}
+function stretComment(c,key){
+  const lib=key==="liberal",label=c.label||(lib?"Liberální médium":"Konzervativní médium"),url=safeUrl(c.url);
+  const outlet=c.outlet||c.source||"",meta=[c.author,c.time].filter(Boolean).map(esc).join(' · ');
+  return `<article class="cm ${lib?'lib':'con'}">
+    ${c.kicker?`<div class="cm-kicker">${esc(c.kicker)}</div>`:''}
+    <div class="cm-label">${esc(label)}</div>
+    <div class="cm-outlet">${esc(outlet)}${c.descriptor?' · '+esc(c.descriptor):''}</div>
+    <h5><a class="hl" href="${url}" target="_blank" rel="noopener">${esc(c.title||'')}</a></h5>
+    ${meta?`<div class="cm-meta">${meta}</div>`:''}
+    ${c.note_short&&c.note?`<details class="dnote"><summary>🛡️ ${esc(c.note_short)}</summary><p>${esc(c.note)}</p></details>`:''}
+    ${c.thesis?`<p class="cm-thesis">${esc(c.thesis)}</p>`:''}
+    ${c.summary?`<p class="cm-sum">${esc(c.summary)}</p>`:''}
+    <div class="cm-foot"><a href="${url}" target="_blank" rel="noopener">Číst komentář →</a></div>
+  </article>`;
+}
+function stretCol(key,comments){
+  const lib=key==="liberal";
+  return `<div class="stret-col ${lib?'lib':'con'}">
+    <h4 class="stret-col-head">${lib?'🔵':'🔴'} ${lib?'Liberální média':'Konzervativní média'}</h4>
+    <div class="stret-cards">${comments.map(c=>stretComment(c,key)).join('')}</div>
+  </div>`;
+}
+function stretSec(s){
+  const items=s.items||[];
+  const duels=items.filter(d=>d&&(d.type==="duel"||d.liberal||d.conservative));
+  const comments=items.filter(d=>!duels.includes(d));
+  const lib=comments.filter(c=>c.lean!=="conservative"),con=comments.filter(c=>c.lean==="conservative");
+  let echoNote=null;
+  items.forEach(d=>[d.liberal,d.conservative,d].forEach(x=>{if(x&&x.note_short&&x.note&&!echoNote)echoNote=x.note}));
+  const bn="assets/img/stret-banner.webp",bn900="assets/img/stret-banner-900.webp";
+  return `<section class="sec sec-stret" id="sec-stret" data-id="stret">
+  <header class="stret-hero">
+    <img class="stret-banner" src="${bn}" srcset="${bn900} 900w, ${bn} 1600w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1240px) calc(100vw - 56px), 1184px" width="1600" height="533" alt="Dvě tváře z novinového papíru proti sobě – vlevo modrá liberální, vpravo červená konzervativní" decoding="async">
+    <div class="stret-title"><h3>${esc(s.name||'Střet civilizací')}</h3><p>${esc(s.note||'Liberální a konzervativní komentáře')}</p></div>
+  </header>
+  <div class="stret-frame"><p><b>Dvě názorové bubliny vedle sebe.</b> Vlevo komentáře z liberálních médií, vpravo z konzervativních. Nejde o zpravodajství, ale o názory autorů. Štítek u každého textu ukazuje hodnotové zaměření média, ne nutně autora. Morgen Hermes nerozhoduje, kdo má pravdu. Když obě strany píšou o stejném tématu s opačným názorem, najdeš je nahoře v přímém souboji.</p>${echoNote?`<p class="stret-echo">🛡️ ${esc(echoNote)}</p>`:''}</div>
+  ${duels.length?`<div class="stret-vs-block"><div class="stret-vs-title">Přímý souboj</div>${duels.map(d=>`<article class="duel">
+    <header class="duel-top"><span class="eyebrow">${esc(d.kicker||'')}</span><h4>${esc(d.title||'')}</h4>${d.summary?`<p><span class="duel-o">O co jde:</span> ${esc(String(d.summary).replace(/^O co jde:\s*/,''))}</p>`:''}</header>
+    <div class="duel-sides">${stretSide(d.liberal,"liberal")}<div class="vs" aria-hidden="true">VS</div>${stretSide(d.conservative,"conservative")}</div>
+  </article>`).join('')}</div>`:''}
+  ${comments.length?`<div class="stret-cols">${stretCol("liberal",lib)}${stretCol("conservative",con)}</div>`:''}
+  </section>`;
+}
 function render(b){
   document.title=`Morgen Hermes — ${({afternoon:'odpoledne · ',special:'mimořádné · '})[b.edition]||''}${b.dateLabel}`;
   const M=b.markets||{},V=M.vwce||{},B=M.btc||{},W=b.weather||{};
@@ -342,7 +479,7 @@ function render(b){
   ${b.photo&&imgSrc(b.photo.src)?`<figure class="photo"><a href="${safeUrl(b.photo.url)}" target="_blank" rel="noopener">${ph(b.photo.src,'',b.photo.title,'assets/img/wx.webp')}</a><figcaption class="cap"><div class="wrap"><div class="eyebrow">Obrazem</div><h3>${esc(b.photo.title)}</h3><p>${esc(b.photo.text)}</p><div class="credit">${esc(b.photo.credit||'')}</div></div></figcaption></figure>`:''}
   <div class="wrap">
     <nav class="filters" id="filters" aria-label="Rubriky"><button class="chip" aria-pressed="true" data-f="all">Vše</button>${b.sections.map(s=>`<button class="chip" aria-pressed="false" data-f="${esc(s.id)}">${esc(s.name)}<sup>${s.items.length}</sup></button>`).join('')}</nav>
-    <div id="sections">${b.sections.map(s=>{let lastSub=null;return `<section class="sec" id="sec-${esc(s.id)}" data-id="${esc(s.id)}"><div class="sec-head"><h3>${esc(s.name)}</h3><p>${esc(s.note||'')}</p></div>
+    <div id="sections">${b.sections.map(s=>{let lastSub=null;return s.id==="stret"?stretSec(s):`<section class="sec" id="sec-${esc(s.id)}" data-id="${esc(s.id)}"><div class="sec-head"><h3>${esc(s.name)}</h3><p>${esc(s.note||'')}</p></div>
       <div class="sec-grid">${s.items.map((it,i)=>{const big=i===0;const sub=it.sub&&it.sub!==lastSub&&!big&&s.subs?(lastSub=it.sub,''):'';
         const img=big?ph(it.image,'r169',it.title,FALLBACK[s.id]):ph(it.image,'r1',it.title,null);
         return `<article class="story ${!big&&imgSrc(it.image)?'thumb':''}">${big?`<a href="${safeUrl(it.url)}" target="_blank" rel="noopener">${img}</a>`:img}<span class="eyebrow">${it.update?'<span class="upd">Vývoj</span> ':''}${esc(it.kicker||s.name)}</span><h4><a class="hl" href="${safeUrl(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h4><p>${esc(it.summary)}</p><div class="foot mono">${esc(it.source)}${it.time?' · '+esc(it.time):''}</div></article>`}).join('')}
